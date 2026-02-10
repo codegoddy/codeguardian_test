@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --color-void-950: #020203;
+  --color-void-900: #050507;
+  --color-void-800: #0a0a0e;
+  --color-accent-gold: #bfa37e;
+  --color-accent-sage: #849688;
+  --color-accent-rosemary: #3e4d41;
+  --color-accent-stone: #2a2a2e;
+
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+  font-weight: 300;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(191, 163, 126, 0.05), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(132, 150, 136, 0.05), transparent 40%),
+    linear-gradient(rgba(2, 2, 3, 0.94), rgba(5, 5, 7, 0.98)),
+    url('/bg-premium.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #d1d5db;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Overhaul */
+.text-serif {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: -0.01em;
+}
+
+.text-mono {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+/* The "Thin" Aesthetic */
+.premium-border {
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.premium-glass {
+  background: rgba(5, 5, 7, 0.4);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.premium-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.premium-card:hover {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(191, 163, 126, 0.15);
+  transform: translateY(-2px);
+}
+
+.premium-card:hover::before {
+  opacity: 1;
+}
+
+/* Sophisticated Accents */
+.accent-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(191, 163, 126, 0.3), transparent);
+}
+
+.status-indicator {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(191, 163, 126, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(191, 163, 126, 0.3);
+}
+
+/* Utilities */
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+}
+
+.letter-wide {
+  letter-spacing: 0.25em;
+}
+
+@keyframes slow-pan {
+  0% {
+    background-position: 50% 50%;
+  }
+
+  50% {
+    background-position: 52% 50%;
+  }
+
+  100% {
+    background-position: 50% 50%;
+  }
+}
+
+.animate-pan {
+  animation: slow-pan 30s ease-in-out infinite;
+}
