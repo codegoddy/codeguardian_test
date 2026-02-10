@@ -50,6 +50,8 @@ function InventoryCard({ item, handleDragEnd }: InventoryCardProps) {
   const opacityConsume = useTransform(x, [20, 100], [0, 1]);
   const opacityDiscard = useTransform(x, [-100, -20], [1, 0]);
 
+
+
   return (
     <motion.div
       layout

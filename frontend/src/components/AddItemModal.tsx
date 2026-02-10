@@ -125,8 +125,8 @@ export function AddItemModal({ isOpen, onClose, onAdd }: AddItemModalProps) {
                       type="button"
                       onClick={() => setCategory(cat.value)}
                       className={`px-3 py-2 rounded-lg text-xs font-medium transition-all border ${category === cat.value
-                          ? 'bg-accent-500 text-white border-accent-400 shadow-lg shadow-accent-500/20'
-                          : 'bg-void-900/30 text-gray-400 border-white/5 hover:bg-white/5 hover:border-white/10'
+                        ? 'bg-accent-500 text-white border-accent-400 shadow-lg shadow-accent-500/20'
+                        : 'bg-void-900/30 text-gray-400 border-white/5 hover:bg-white/5 hover:border-white/10'
                         }`}
                     >
                       {cat.label}
